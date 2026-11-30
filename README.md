@@ -1,4 +1,4 @@
-<a name="readme-top"></a>
+<a id="readme-top"></a>
 
 <!-- PROJECT SHIELDS -->
 [![Contributors][contributors-shield]][contributors-url]
@@ -15,138 +15,174 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#️-description">Description</a></li>
-        <li><a href="#-planned-features">Planned Features</a></li>
-        <li><a href="#️-built-with">Built With</a></li>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#planned-features">Planned Features</a></li>
+        <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
     <li>
-      <a href="#-getting-started">Getting Started</a>
+      <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#-installation">Installation</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#configuration">Configuration</a></li>
+        <li><a href="#usage">Usage</a></li>
+        <li><a href="#tests">Tests</a></li>
       </ul>
     </li>
-    <li><a href="#-contributing">Contributing</a>
+    <li>
+      <a href="#contributing">Contributing</a>
       <ul>
-        <li><a href="#-license">License</a></li>
-        <li><a href="#-contact">Contact</a></li>
+        <li><a href="#license">License</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </li>
   </ol>
 </details>
 
 <!-- ABOUT THE PROJECT -->
-# 🥗 About The Project
+<a id="about-the-project"></a>
+# 🥗 About The Project — L'Escale Gourmande
 
 <p align="center">
-  <a href="https://lescale-gourmande.nabster.dev">
-    <img src="assets/image/screenshot.png" alt="Screenshot" width="100%" height="400" />
+  <a href="https://lescale-gourmande.nabster.dev/">
+    <img src="assets/image/screenshot.png" alt="L'Escale Gourmande Screenshot" width="100%" />
   </a>
 </p>
 
-<!-- DESCRIPTION -->
+<a id="description"></a>
 ### ℹ️ Description
 
-**L’escale gourmande** est une vitrine web moderne pour un service traiteur événementiel, proposant des prestations sur mesure pour particuliers & entreprises (cocktails, buffets, événements pros...).
+**L'Escale Gourmande** is a modern event-catering showcase website built with **Nuxt 4**, **Vue 3**, **TypeScript**, **Tailwind CSS v4**, and **Nuxt UI v4**. It presents bespoke catering services for private and corporate events (cocktails, buffets, culinary creations) and captures client quote requests with instant Telegram alerts.
 
-- 🍽️ Design élégant & responsive
-- 📱 Frontend en **Vue 3 / Nuxt 3** avec **Tailwind CSS**
-- 🚀 Déploiement **OVH**
-- 📩 Formulaires de contact et demande de devis, notifications instantanées (email + Telegram)
-- 🧑‍🍳 Présentation des services, chef, témoignages, contact, etc.
+- 🍽️ **Responsive showcase & smooth animations**: Hero section, culinary creations gallery (`/creations`), catering services, chef profile, testimonials, and motion transitions powered by `@vueuse/motion/nuxt`, `@nuxt/image`, and Font Awesome icons.
+- 📩 **Quote request form & Telegram delivery**: Interactive contact/quote form (`/contact-page`) capturing event type, individual/business status, guest count, specialty theme, and callback preference, forwarded in real time by Nitro (`POST /api/send-quote`) to the **Telegram Bot API** with structured server logging.
+- 📜 **Complete legal & informational pages**: Includes About (`/about-page`), Legal Mentions (`/legal-mentions`), Terms of Sale (`/cgv-page`), and Privacy / GDPR (`/rgpd-page`).
+- 🧱 **Shared platform layer & CI/CD**: Extends `@nlabrazi/nuxt-layer` (Umami analytics for `lescale-gourmande.nabster.dev` and `GET /api/health`), `@nlabrazi/config-biome`, `@nlabrazi/config-playwright` E2E tests, multi-stage Docker image published to GHCR via Jenkins (`nabster-ci`), and Renovate.
 
 ---
 
+<a id="planned-features"></a>
 ## 🚀 Planned Features
 
-- [x] Landing page responsive, moderne et animée
-- [x] Présentation des offres (cocktails, buffets, entreprise)
-- [x] Formulaire intelligent (type d’événement, particulier/pro, nombre d’invités, etc.)
-- [x] Envoi des demandes par email et Telegram
-- [x] Animations (v-motion) et images Unsplash
-- [ ] Blog ou actualités (à venir)
-- [ ] Catalogue dynamique d’offres (MVP e-commerce)
-- [ ] Dashboard d’administration (futur)
-- [ ] SEO avancé
+- [x] Responsive Nuxt 4 showcase with motion animations and dedicated legal pages
+- [x] Catering services, culinary creations showcase, chef bio, and testimonials
+- [x] Smart quote request form with instant Telegram Bot notifications
+- [x] Playwright E2E test suite, `@nlabrazi/nuxt-layer` telemetry/health, and GHCR Docker publishing
+- [ ] Dynamic catering menu catalog & seasonal highlights
+- [ ] News / blog section and back-office administration dashboard
 
 ---
 
+<a id="built-with"></a>
 ### 🏗️ Built With
 
+* [![Nuxt][Nuxt.js]][Nuxt-url]
 * [![Vue.js][Vue.js]][Vue-url]
-* [![Nuxt.js][Nuxt.js]][Nuxt-url]
-* [![TailwindCSS][TailwindCSS.js]][TailwindCSS-url]
+* [![TypeScript][TypeScript.io]][TypeScript-url]
+* [![Nuxt UI][NuxtUI.io]][NuxtUI-url]
+* [![Tailwind CSS][TailwindCSS.io]][TailwindCSS-url]
+* [![Playwright][Playwright.io]][Playwright-url]
+* [![Biome][Biome.io]][Biome-url]
+* [![Docker][Docker.io]][Docker-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- GETTING STARTED -->
+<a id="getting-started"></a>
 # ✅ Getting Started
 
-Ce projet utilise **Nuxt 3** (Vue 3), TailwindCSS et se déploie facilement sur OVH.
+<a id="prerequisites"></a>
+### 📋 Prerequisites
 
+- **Node.js 22+** and **npm**
+- Optional: **Docker & Docker Compose** (with BuildKit secret access to `~/.npmrc` for `@nlabrazi/*` GitHub Packages)
+- A **Telegram Bot token** and **chat ID** to enable quote delivery on `POST /api/send-quote`
+
+<a id="installation"></a>
 ### 💻 Installation
 
 ```bash
-# 1. Clone le repo
-git clone https://github.com/ton-utilisateur/lescale-gourmande.git
+# Clone the repository
+git clone https://github.com/nlabrazi/lescale-gourmande.git
 cd lescale-gourmande
 
-# 2. Installe les dépendances
-npm install
+# Install dependencies
+npm ci
+```
 
-# 3. Lance le serveur de dev
+<a id="configuration"></a>
+### 🧩 Configuration
+
+Create a local `.env` file (never committed to Git) with the Telegram credentials used by `server/api/send-quote.post.ts`:
+
+```env
+ESCALE_TELEGRAM_TOKEN=your-telegram-bot-token
+ESCALE_TELEGRAM_CHAT_ID=your-telegram-chat-id
+```
+
+Health checks are automatically exposed at `GET /api/health` and privacy-friendly Umami analytics are configured via `@nlabrazi/nuxt-layer`.
+
+<a id="usage"></a>
+### ▶️ Usage
+
+```bash
+# Start the Nuxt 4 development server (http://localhost:3000)
 npm run dev
 
-# 4. Visite
-http://localhost:3000
+# Build and preview the production server
+npm run build
+npm run preview
+
+# Or build and run with Docker Compose (requires ~/.npmrc secret and .env)
+docker compose up -d --build
+```
+
+<a id="tests"></a>
+### 🧪 Tests
+
+```bash
+# Lint & format check (Biome) and TypeScript typecheck
+npm run check
+npm run typecheck
+
+# Run Playwright E2E test suite (navigation, pages, quote form)
+npm run test:e2e
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-
-
 <!-- CONTRIBUTING -->
+<a id="contributing"></a>
 # 🙌 Contributing
 
-We welcome all contributions! 🛠️ Whether it's fixing a typo, improving documentation, or suggesting a new feature — **every little bit helps**.
+Contributions are welcome! Whether it is fixing a typo, refining responsive styles, or adding E2E test coverage, every contribution helps.
 
 To contribute:
-1. 🍴 Fork the repo
+1. 🍴 Fork the repository
 2. 🔧 Create a feature branch (`git checkout -b feat/my-feature`)
 3. 💬 Commit your changes (`git commit -m "feat: add my feature"`)
-4. 🚀 Push to your fork (`git push origin feat/my-feature`)
-5. 📨 Open a pull request
-
-Thanks a lot for your support! 💙
+4. 🚀 Push your branch (`git push origin feat/my-feature`)
+5. 📨 Open a Pull Request
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- LICENSE -->
+<a id="license"></a>
 ### 📄 License
 
-This project is licensed under the **MIT License** 📜.
-You're free to use, modify, and distribute it — just remember to give credit 🤝.
-
-See the full license in [`LICENSE.txt`](https://en.wikipedia.org/wiki/MIT_License) for details.
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for full details.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- CONTACT -->
+<a id="contact"></a>
 ### 📬 Contact
 
-- 👤 [Linkedin][linkedin-url]
-- 🐦 [@Nabil](https://twitter.com/Nabil71405502)
-- 📧 na.labrazi@gmail.com
-- 🔗 [Portfolio](https://nabil-labrazi.fr)
-- 📁 [Project Repository](https://github.com/nlabrazi/lescale-gourmande)
+- 💼 [LinkedIn][linkedin-url]
+- 🌐 [Portfolio](https://www.nabster.dev/)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
 
 <!-- MARKDOWN LINKS & IMAGES -->
 [contributors-shield]: https://img.shields.io/github/contributors/nlabrazi/lescale-gourmande.svg?style=for-the-badge
@@ -157,56 +193,23 @@ See the full license in [`LICENSE.txt`](https://en.wikipedia.org/wiki/MIT_Licens
 [stars-url]: https://github.com/nlabrazi/lescale-gourmande/stargazers
 [issues-shield]: https://img.shields.io/github/issues/nlabrazi/lescale-gourmande.svg?style=for-the-badge
 [issues-url]: https://github.com/nlabrazi/lescale-gourmande/issues
-[license-shield]: https://img.shields.io/github/license/nlabrazi/lescale-gourmande.svg?style=for-the-badge
-[license-url]: https://github.com/nlabrazi/lescale-gourmande/blob/master/LICENSE.txt
+[license-shield]: https://img.shields.io/badge/license-MIT-green?style=for-the-badge
+[license-url]: LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
-[linkedin-url]: https://linkedin.com/in/nabil-labrazi
-[product-screenshot]: assets/image/screenshot.png
-[Next.js]: https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
-[Next-url]: https://nextjs.org/
-[Rails.js]: https://img.shields.io/badge/rails-%23CC0000.svg?style=for-the-badge&logo=ruby-on-rails&logoColor=white
-[Rails-url]: https://rubyonrails.org/
-[React.js]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
-[React-url]: https://reactjs.org/
-[Ruby.js]: https://img.shields.io/badge/ruby-%23CC342D.svg?style=for-the-badge&logo=ruby&logoColor=white
-[Ruby-url]: https://www.ruby-lang.org/en/
-[Vue.js]: https://img.shields.io/badge/Vue.js-35495E?style=for-the-badge&logo=vuedotjs&logoColor=4FC08D
-[Vue-url]: https://vuejs.org/
-[Angular.io]: https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white
-[Angular-url]: https://angular.io/
-[Svelte.dev]: https://img.shields.io/badge/Svelte-4A4A55?style=for-the-badge&logo=svelte&logoColor=FF3E00
-[Svelte-url]: https://svelte.dev/
-[Laravel.com]: https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white
-[Laravel-url]: https://laravel.com
-[Bootstrap.com]: https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white
-[Bootstrap-url]: https://getbootstrap.com
-[JQuery.com]: https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white
-[JQuery-url]: https://jquery.com
-[Javascript.js]: https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E
-[Javascript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
-[NodeJs.js]: https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white
-[NodeJs-url]: https://nodejs.org/en/
-[TypeScript.js]: https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white
-[TypeScript-url]: https://www.typescriptlang.org/
-[RxJS.js]: https://img.shields.io/badge/rxjs-%23B7178C.svg?style=for-the-badge&logo=reactivex&logoColor=white
-[RxJS-url]: https://rxjs.dev/
-[Netlify.com]: https://img.shields.io/badge/-netlify-blue?style=for-the-badge&logo=netlify&logoColor=green
-[Netlify-url]: https://www.netlify.com/
-[NestJs.io]: https://img.shields.io/badge/nestjs-E0234E?style=for-the-badge&logo=nestjs&logoColor=white
-[NestJs-url]: https://nestjs.com/
-[Nuxt.js]: https://img.shields.io/badge/Nuxt.js-00DC82?style=for-the-badge&logo=nuxtdotjs&logoColor=fff
+[linkedin-url]: https://www.linkedin.com/in/nabil-labrazi/
+[Nuxt.js]: https://img.shields.io/badge/Nuxt_4-00DC82?style=for-the-badge&logo=nuxtdotjs&logoColor=white
 [Nuxt-url]: https://nuxt.com/
-[Prisma.io]: https://img.shields.io/badge/Prisma-3982CE?style=for-the-badge&logo=Prisma&logoColor=white
-[Prisma-url]: https://www.prisma.io/
-[Python.io]: https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54
-[Python-url]: https://www.python.org/
-[Railway.io]: https://img.shields.io/badge/Railway-000000?style=for-the-badge&logo=railway&logoColor=white
-[Railway-url]: https://railway.app/
-[Docker.io]: https://img.shields.io/badge/docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
-[Docker-url]: https://www.docker.com/
-[PostgreSQL.js]: https://img.shields.io/badge/postgresql-316192?style=for-the-badge&logo=postgresql&logoColor=white
-[PostgreSQL-url]: https://www.postgresql.org/
-[TailwindCSS.js]: https://img.shields.io/badge/tailwindcss-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white
+[Vue.js]: https://img.shields.io/badge/Vue_3-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white
+[Vue-url]: https://vuejs.org/
+[TypeScript.io]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
+[TypeScript-url]: https://www.typescriptlang.org/
+[NuxtUI.io]: https://img.shields.io/badge/Nuxt_UI_v4-00DC82?style=for-the-badge&logo=nuxtdotjs&logoColor=white
+[NuxtUI-url]: https://ui.nuxt.com/
+[TailwindCSS.io]: https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white
 [TailwindCSS-url]: https://tailwindcss.com/
-[Stimulus.js]: https://img.shields.io/badge/stimulus-0a0a0a?style=for-the-badge&logo=stimulus&logoColor=white
-[Stimulus-url]: https://stimulus.hotwired.dev/
+[Playwright.io]: https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white
+[Playwright-url]: https://playwright.dev/
+[Biome.io]: https://img.shields.io/badge/Biome-60A5FA?style=for-the-badge&logo=biome&logoColor=white
+[Biome-url]: https://biomejs.dev/
+[Docker.io]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[Docker-url]: https://www.docker.com/
