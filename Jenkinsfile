@@ -1,7 +1,7 @@
 @Library('nabster-ci') _
 
 standardNodePipeline(
-    image: 'node:22.23.3',
+    image: 'node:26',
     unitTests: false,
     dockerImage: 'lescale-gourmande'
 )
