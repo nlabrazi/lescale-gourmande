@@ -16,8 +16,10 @@ ENV NITRO_HOST=0.0.0.0
 ENV NITRO_PORT=3000
 ENV PORT=3000
 
-COPY --from=builder /app/.output ./.output
-COPY --from=builder /app/package*.json ./
+COPY --from=builder --chown=node:node /app/.output ./.output
+COPY --from=builder --chown=node:node /app/package*.json ./
+
+USER node
 
 EXPOSE 3000
 
