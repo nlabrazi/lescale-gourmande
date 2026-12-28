@@ -13,4 +13,4 @@ services:
 
 secrets:
   npmrc:
-    file: ${HOME}/.npmrc
+    file: ${NPMRC_FILE:-${HOME}/.npmrc}
